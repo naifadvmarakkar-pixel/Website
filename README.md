@@ -1,5 +1,7 @@
 # Al Hulool Legal Consultancy — website
 
+![Homepage preview](docs/preview-desktop.png)
+
 Static, multilingual (EN / AR RTL / ML / HI) website built from the Stitch design.
 
 ## Build & preview

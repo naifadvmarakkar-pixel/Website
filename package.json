@@ -1,0 +1,26 @@
+{
+  "name": "al-hulool-website",
+  "version": "1.0.0",
+  "description": "Al Hulool Legal Consultancy LLC website",
+  "scripts": {
+    "build": "node build.js",
+    "serve": "npx --yes serve@14.2.4 dist",
+    "dev": "node build.js && npx --yes serve@14.2.4 dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/naifadvmarakkar-pixel/Website.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/naifadvmarakkar-pixel/Website/issues"
+  },
+  "homepage": "https://github.com/naifadvmarakkar-pixel/Website#readme",
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.9",
+    "tailwindcss": "^3.4.17"
+  },
+  "private": true
+}

@@ -7,7 +7,7 @@ const { execFileSync } = require('child_process');
 
 const C = require('./src/config');
 const services = require('./src/data/services');
-const updates = require('./src/data/updates');
+const { items: updates, reviewed } = require('./src/data/updates');
 
 const OUT = path.join(__dirname, 'dist');
 const esc = (s) =>
@@ -141,7 +141,7 @@ function footer(base) {
             <p class="font-label text-label-sm text-gold uppercase tracking-wider leading-tight mt-0.5">${esc(C.nameEn)}</p>
           </div>
         </div>
-        ${i18n('footerTagline', 'Your rights. Our mission. Multilingual legal consultancy for individuals and companies across Dubai, Sharjah, Ajman, and RAK.', 'p', 'font-body text-body-sm text-dark-on-surface-variant max-w-sm text-pretty')}
+        ${i18n('footerTagline', 'Your rights. Our mission. Legal consultancy for individuals, families and businesses across Dubai, Sharjah, Ajman and Ras Al Khaimah.', 'p', 'font-body text-body-sm text-dark-on-surface-variant max-w-sm text-pretty')}
       </div>
       <div class="md:col-span-3 flex flex-col gap-2">
         ${i18n('footerPages', 'Pages', 'p', 'font-label text-label-lg text-gold mb-1')}
@@ -162,7 +162,7 @@ function footer(base) {
     <div class="border-t border-dark-outline-variant">
       <div class="${wrap} py-4 flex flex-wrap items-center justify-between gap-2 text-body-sm text-dark-on-surface-variant">
         <p>© <span id="year">${new Date().getFullYear()}</span> ${esc(C.nameEn)}. All rights reserved.</p>
-        ${i18n('disclaimer', 'Information on this website is general and is not legal advice.', 'p')}
+        ${i18n('disclaimer', 'The content of this website is general information and does not constitute legal advice.', 'p')}
       </div>
     </div>
   </footer>
@@ -235,10 +235,12 @@ const businessSchema = {
 };
 
 const homeFaqs = [
-  ['Which languages can I speak with your legal team?', 'You can consult with us in English, Arabic, Malayalam, or Hindi—either in person at our Al Twar 5 office in Dubai or via phone and WhatsApp.'],
-  ['Do you serve clients outside Dubai?', 'Yes. While our office is in Al Twar 5, Dubai, we actively serve both individual and corporate clients across Dubai, Sharjah, Ajman, and Ras Al Khaimah.'],
-  ['Can you assist with urgent travel bans or police cases?', 'Yes. For urgent matters such as police cases, travel bans, or cheque bounce issues, contact us directly on WhatsApp so our team can guide you on immediate next steps.'],
-  ['What should I bring to my first consultation?', 'Bring your Emirates ID or passport copy along with any relevant contracts, notices, emails, or court documents related to your matter.'],
+  ['In which languages can I consult with you?', 'Consultations are available in English, Arabic, Malayalam and Hindi, either in person at our office in Al Twar 5, Dubai, or by telephone, video call or WhatsApp.'],
+  ['Do you act for clients outside Dubai?', 'Yes. Our office is in Dubai, and we advise individual and corporate clients across Dubai, Sharjah, Ajman and Ras Al Khaimah.'],
+  ['Can you assist urgently with a police case, travel ban or returned cheque?', 'Yes. For time-sensitive matters, contact us directly on WhatsApp so that our team can establish the facts and advise on the immediate next steps.'],
+  ['What should I bring to my first consultation?', 'Please bring a copy of your Emirates ID or passport, together with any contracts, notices, correspondence or court documents relevant to your matter. If you are consulting remotely, these can be shared securely in advance.'],
+  ['Will my information be kept confidential?', 'Yes. All information and documents you share with us are treated in the strictest confidence and used solely for the purpose of advising you.'],
+  ['Do I need to visit the office in person?', 'Not necessarily. Many matters can be reviewed and advised on remotely. Where original documents or signatures are required, we will let you know in advance.'],
 ];
 
 function faqList(items, group) {
@@ -284,39 +286,21 @@ function home() {
     .join('');
 
   const principles = [
-    ['record_voice_over', 'Speak in your language', 'Discuss your situation comfortably in English, Arabic, Malayalam, or Hindi so no detail is lost in translation.'],
-    ['fact_check', 'Honest assessment', 'We review your documents and explain your realistic legal options, timelines, and risks before you commit.'],
-    ['handshake', 'Resolution first', 'Where amicable settlement protects your interests faster, we negotiate firmly; when litigation is required, we are ready.'],
-    ['lock', 'Strict confidentiality', 'Every consultation, document, and strategy stays strictly confidential for both personal and corporate clients.'],
+    ['record_voice_over', 'Advice in your language', 'Consultations in English, Arabic, Malayalam and Hindi, so that every detail of your matter is understood and nothing is lost in translation.'],
+    ['fact_check', 'Candid assessment', 'We review your documents and set out your options, likely timelines, costs and risks plainly before you decide how to proceed.'],
+    ['handshake', 'Resolution-focused', 'Where a negotiated outcome serves you better, we pursue it firmly. Where proceedings are necessary, we prepare thoroughly.'],
+    ['lock', 'Strict confidentiality', 'Every consultation, document and communication is handled in the strictest confidence, for private and corporate clients alike.'],
   ]
     .map(
       ([ic, t, d], i) => `
           <article class="${card}">
             <div class="flex items-center justify-between gap-3">
-              <span class="font-label text-label-sm text-gold uppercase">Principle ${i + 1}</span>
+              <span class="font-mono text-mono-sm text-gold">0${i + 1}</span>
               ${icon(ic, 'text-title-md text-gold')}
             </div>
             <h3 class="font-headline text-headline-sm text-dark-on-surface">${t}</h3>
             <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">${d}</p>
           </article>`
-    )
-    .join('');
-
-  const reviewSlots = [
-    'Connect your verified Google Business Profile feed here to display real client reviews automatically without fabricating quotes.',
-    'Displays authentic client feedback in English, Arabic, Malayalam, or Hindi directly from your Google Maps listing.',
-    'Links visitors directly to read all 4.8-rated reviews on Google Maps and leave feedback after their consultation.',
-  ]
-    .map(
-      (d, i) => `
-            <article class="h-full flex flex-col justify-between gap-4 p-6 rounded bg-dark-surface-container-low border border-dashed border-dark-outline">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-label text-label-sm text-gold uppercase">Google Review Slot ${i + 1}</span>
-                ${icon('reviews', 'text-title-md text-dark-on-surface-variant')}
-              </div>
-              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">${d}</p>
-              <p class="font-mono text-mono-sm text-dark-on-surface-variant">Verified Google Review Embed</p>
-            </article>`
     )
     .join('');
 
@@ -330,17 +314,20 @@ function home() {
               </div>
               <h3 class="font-headline text-headline-sm text-dark-on-surface text-balance">${esc(u.title)}</h3>
               <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">${esc(u.summary)}</p>
-              <a href="${wa}" target="_blank" rel="noopener noreferrer" class="mt-auto pt-2 inline-flex items-center gap-1.5 font-label text-label-lg text-gold hover:text-gold-bright">
-                <span>Ask us how this affects you</span>${icon('arrow_forward', 'flip-rtl text-title-md')}
+              <ul class="flex flex-col gap-2 border-t border-dark-outline-variant pt-3">
+${u.points.map((pt) => `                <li class="flex items-start gap-2 font-body text-body-sm text-dark-on-surface">${icon('check', 'text-body-md text-gold mt-0.5 shrink-0')}<span>${esc(pt)}</span></li>`).join('\n')}
+              </ul>
+              <a href="${wa}?text=${encodeURIComponent(`Hello, I would like advice on: ${u.title}`)}" target="_blank" rel="noopener noreferrer" class="mt-auto pt-2 inline-flex items-center gap-1.5 font-label text-label-lg text-gold hover:text-gold-bright">
+                <span>Discuss how this affects you</span>${icon('arrow_forward', 'flip-rtl text-title-md')}
               </a>
             </article>`
     )
     .join('');
 
   const steps = [
-    ['chat_bubble_outline', 'Share your matter', `Message us on WhatsApp, call our office, or email ${C.email} with your preferred language.`],
-    ['event_available', 'Confirm your slot', 'Choose an in-office meeting in Al Twar 5 or a remote video/phone session during Mon–Thu or Saturday hours.'],
-    ['gavel', 'Get a clear action plan', 'Receive straightforward legal advice under UAE law and a transparent roadmap for your next steps.'],
+    ['chat_bubble_outline', 'Tell us about your matter', `Contact us by WhatsApp, telephone or email at ${C.email}, indicating your preferred language and a brief outline of the issue.`],
+    ['event_available', 'Schedule your consultation', 'Meet us at our office in Al Twar 5 or consult remotely by telephone or video, Monday to Thursday or on Saturday.'],
+    ['gavel', 'Receive a clear plan of action', 'We set out your legal position, your options and the recommended next steps, with a transparent view of timelines and costs.'],
   ]
     .map(
       ([ic, t, d], i) => `
@@ -371,10 +358,10 @@ function home() {
         <div class="lg:col-span-7 flex flex-col gap-6">
           <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-gold-soft border border-gold text-gold-bright">
             ${icon('verified_user', 'text-body-md text-gold')}
-            ${i18n('heroBadge', 'UAE Legal Consultancy · Individuals & Companies', 'span', 'font-label text-label-sm')}
+            ${i18n('heroBadge', 'Legal Consultancy · Dubai, United Arab Emirates', 'span', 'font-label text-label-sm')}
           </div>
           ${i18n('heroTagline', 'Your rights. Our mission.', 'h1', 'font-display text-display-lg-mobile md:text-display-lg text-gold text-balance')}
-          ${i18n('heroSubtitle', 'Speak to us in English, Arabic, Malayalam or Hindi. Clear, approachable legal guidance for individuals and businesses across Dubai, Sharjah, Ajman, and Ras Al Khaimah.', 'p', 'font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty')}
+          ${i18n('heroSubtitle', 'Clear, practical advice on UAE law for individuals, families and businesses. Consultations in English, Arabic, Malayalam and Hindi, serving clients across Dubai, Sharjah, Ajman and Ras Al Khaimah.', 'p', 'font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty')}
           <div class="flex flex-wrap items-center gap-4 pt-2">
             <a href="#book-consultation" class="${btnPrimary}">${icon('calendar_month', 'text-title-md')}${i18n('ctaBook', 'Book Consultation')}</a>
             <a href="${wa}" target="_blank" rel="noopener noreferrer" class="${btnWa}">${icon('chat', 'text-title-md')}${i18n('ctaWhatsapp', 'WhatsApp Us')}</a>
@@ -383,7 +370,7 @@ function home() {
         <div class="lg:col-span-5">
           <figure class="rounded-md overflow-hidden border border-dark-outline-variant bg-dark-surface-container-low">
             <div class="h-80 md:h-96 bg-gradient-to-br from-dark-surface-container-high to-gold-soft">
-              <img src="${C.heroImage}" alt="Private consultation lounge at Al Hulool Legal Consultancy, Dubai" width="800" height="960" fetchpriority="high" class="w-full h-full object-cover" onerror="this.remove()">
+              <img src="${C.heroImage}" alt="Consultation room at Al Hulool Legal Consultancy, Dubai" width="800" height="960" fetchpriority="high" class="w-full h-full object-cover" onerror="this.remove()">
             </div>
             <figcaption class="px-5 py-4 bg-dark-surface-container-lowest border-t border-dark-outline-variant flex items-center justify-between gap-4">
               <div>
@@ -403,7 +390,7 @@ function home() {
         ${stat('star', `${C.googleRating} / 5.0`, null, 'Google Client Rating', 'statGoogle', true)}
         ${stat('map', '4 Emirates', 'statEmirates', 'Dubai, Sharjah, Ajman & RAK')}
         ${stat('translate', '4 Languages', 'statLanguages', 'English, Arabic, Malayalam, Hindi')}
-        ${stat('groups', 'Personal & Corporate', 'statClients', 'Tailored counsel for every client')}
+        ${stat('groups', 'Private & Corporate', 'statClients', 'Advisory, negotiation and disputes')}
       </div>
     </section>
 
@@ -413,8 +400,8 @@ function home() {
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div class="max-w-2xl">
             ${i18n('servicesKicker', 'Practice Areas', 'p', kicker)}
-            ${i18n('servicesHeading', 'Comprehensive UAE legal services', 'h2', h2)}
-            ${i18n('servicesSub', 'Select any practice area to explore how we help, common questions, and how to book a dedicated consultation.', 'p', lead)}
+            ${i18n('servicesHeading', 'Legal services across UAE law', 'h2', h2)}
+            ${i18n('servicesSub', 'We advise on civil, commercial, criminal and personal matters. Select a practice area to see how we can assist and the questions clients most often ask.', 'p', lead)}
           </div>
           <a href="#book-consultation" class="inline-flex items-center gap-2 font-label text-label-lg text-gold hover:text-gold-bright transition-colors duration-state-change">
             ${i18n('servicesReview', 'Request a case review')}${icon('arrow_forward', 'flip-rtl text-title-md')}
@@ -431,7 +418,7 @@ function home() {
         <div class="max-w-2xl mb-12">
           ${i18n('approachKicker', 'Our Approach', 'p', kicker)}
           ${i18n('approachHeading', 'How we work with you', 'h2', h2)}
-          ${i18n('approachSub', 'Legal matters are stressful enough without confusing jargon. We keep every stage clear, direct, and grounded in UAE law.', 'p', lead)}
+          ${i18n('approachSub', 'Legal matters are demanding enough without unnecessary complexity. We keep every stage clear, well-documented and grounded in current UAE law.', 'p', lead)}
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">${principles}
         </div>
@@ -446,12 +433,12 @@ function home() {
             ${icon('priority_high', 'text-body-md text-gold')}
             ${i18n('urgentBadge', 'Urgent Legal Help', 'span', 'font-label text-label-sm uppercase')}
           </div>
-          ${i18n('urgentHeading', 'Facing a police case, travel ban, or cheque bounce?', 'h2', 'font-headline text-headline-lg-mobile md:text-headline-lg text-gold text-balance')}
-          ${i18n('urgentSub', 'Time-sensitive matters require immediate, calm action. Message our team directly on WhatsApp to check status, arrange representation, or request an urgent consultation.', 'p', 'font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty')}
+          ${i18n('urgentHeading', 'Facing a police case, travel ban or returned cheque?', 'h2', 'font-headline text-headline-lg-mobile md:text-headline-lg text-gold text-balance')}
+          ${i18n('urgentSub', 'Time-sensitive matters call for prompt, measured action. Contact our team on WhatsApp to establish the status of your case and the immediate steps to take.', 'p', 'font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty')}
           <div class="flex flex-wrap gap-3 pt-1">
             <a href="services/criminal-law.html" class="px-3.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-body-sm text-dark-on-surface hover:border-gold">Police Cases</a>
             <a href="services/criminal-law.html" class="px-3.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-body-sm text-dark-on-surface hover:border-gold">Travel Bans</a>
-            <a href="services/debt-collection.html" class="px-3.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-body-sm text-dark-on-surface hover:border-gold">Cheque Bounce</a>
+            <a href="services/debt-collection.html" class="px-3.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-body-sm text-dark-on-surface hover:border-gold">Returned Cheques</a>
           </div>
         </div>
         <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
@@ -464,19 +451,21 @@ function home() {
     <!-- REVIEWS -->
     <section id="reviews" class="bg-dark-surface py-16 md:py-20 border-b border-dark-outline-variant">
       <div class="${wrap}">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
-            ${i18n('reviewsKicker', 'Client Feedback', 'p', kicker)}
-            ${i18n('reviewsHeading', `Rated ${C.googleRating} on Google`, 'h2', h2)}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-8 md:p-10 rounded bg-dark-surface-container-lowest border border-dark-outline-variant">
+          <div class="lg:col-span-8 flex flex-col gap-3">
+            ${i18n('reviewsKicker', 'Client Feedback', 'p', 'font-label text-label-lg text-gold')}
+            ${i18n('reviewsHeading', `Rated ${C.googleRating} out of 5 by our clients on Google`, 'h2', h2)}
+            ${i18n('reviewsSub', 'We are grateful to the individuals and businesses who have shared their experience of working with us. Their reviews are published, unedited, on our Google Business profile.', 'p', 'font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty')}
           </div>
-          <a href="${mapsLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-4 py-2.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant hover:border-gold transition-colors duration-state-change">
-            <span class="flex items-center gap-0.5 text-gold" role="img" aria-label="${C.googleRating} out of 5 stars">
-              ${icon('star', 'text-title-md icon-fill')}${icon('star', 'text-title-md icon-fill')}${icon('star', 'text-title-md icon-fill')}${icon('star', 'text-title-md icon-fill')}${icon('star_half', 'text-title-md icon-fill')}
-            </span>
-            ${i18n('reviewsCta', 'Read our reviews on Google', 'span', 'font-label text-label-lg text-dark-on-surface')}
-          </a>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">${reviewSlots}
+          <div class="lg:col-span-4 flex flex-col items-start lg:items-end gap-4">
+            <div class="flex items-center gap-3">
+              <span class="font-display text-display-lg text-gold tabular-nums" dir="ltr">${C.googleRating}</span>
+              <span class="flex items-center gap-0.5 text-gold" role="img" aria-label="${C.googleRating} out of 5 stars">
+                ${icon('star', 'text-title-lg icon-fill')}${icon('star', 'text-title-lg icon-fill')}${icon('star', 'text-title-lg icon-fill')}${icon('star', 'text-title-lg icon-fill')}${icon('star_half', 'text-title-lg icon-fill')}
+              </span>
+            </div>
+            <a href="${mapsLink}" target="_blank" rel="noopener noreferrer" class="${btnOutline}">${icon('reviews', 'text-title-md')}${i18n('reviewsCta', 'Read our Google reviews')}</a>
+          </div>
         </div>
       </div>
     </section>
@@ -486,10 +475,11 @@ function home() {
       <div class="${wrap}">
         <div class="max-w-2xl mb-12">
           ${i18n('updatesKicker', 'Legal Updates', 'p', kicker)}
-          ${i18n('updatesHeading', 'UAE law changes that may affect you', 'h2', h2)}
-          ${i18n('updatesSub', 'Plain-language summaries of important changes in UAE law. General information only, not legal advice.', 'p', lead)}
+          ${i18n('updatesHeading', 'Recent developments in UAE law', 'h2', h2)}
+          ${i18n('updatesSub', 'Concise briefings on legislative changes affecting individuals and businesses. General information only; please seek advice on your specific circumstances.', 'p', lead)}
+          <p class="font-mono text-mono-sm text-dark-on-surface-variant mt-4">${i18n('updatesReviewed', 'Last reviewed')}: ${esc(reviewed)}</p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">${updateCards}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">${updateCards}
         </div>
       </div>
     </section>
@@ -500,7 +490,7 @@ function home() {
         <div class="lg:col-span-4">
           ${i18n('faqKicker', 'Common Questions', 'p', kicker)}
           ${i18n('faqHeading', 'Frequently asked questions', 'h2', h2)}
-          <p class="${lead}">Clear answers on consultations, languages, and the Emirates we serve.</p>
+          ${i18n('faqSub', 'Answers to the questions clients most often ask before their first consultation.', 'p', lead)}
         </div>
         <div class="lg:col-span-8">
           ${faqList(homeFaqs, 'faq')}
@@ -603,6 +593,7 @@ ${s.helps.map((h) => `            <li class="flex items-start gap-3 p-4 rounded 
         <div class="lg:col-span-6">
           ${i18n('svcFaq', 'Common questions', 'h2', h2 + ' mb-6')}
           ${faqList(s.faqs, 'svc-faq')}
+          <p class="mt-6 font-body text-body-sm text-dark-on-surface-variant">${i18n('updatesReviewed', 'Last reviewed')}: ${esc(reviewed)}. ${i18n('disclaimer', 'The content of this website is general information and does not constitute legal advice.')}</p>
         </div>
       </div>
     </section>
@@ -627,7 +618,7 @@ ${others.map((o) => `          <a href="${o.slug}.html" class="inline-flex items
     </section>`;
 
   return page({
-    title: `${s.title} Lawyers & Consultants in Dubai | Al Hulool Legal Consultancy`,
+    title: `${s.title} | Al Hulool Legal Consultancy, Dubai`,
     description: `${s.short} Advice in English, Arabic, Malayalam and Hindi from Al Hulool Legal Consultancy, Al Twar 5, Dubai.`,
     urlPath: `services/${s.slug}.html`,
     base,

@@ -20,7 +20,7 @@ Upload the contents of `dist/` to any static host (Netlify, Vercel, Cloudflare P
 | --- | --- |
 | Phone, WhatsApp, email, address, domain, hero photo | `src/config.js` |
 | The 12 practice areas (cards + their pages in `services/`) | `src/data/services.js` |
-| Legal Updates cards | `src/data/updates.js` |
+| Legal Updates (update the `reviewed` date when you revise them) | `src/data/updates.js` |
 | Arabic / Malayalam / Hindi text | `src/assets/js/main.js` |
 | Page layout and sections | `build.js` |
 | Colours, fonts, type scale | `tailwind.config.js` |

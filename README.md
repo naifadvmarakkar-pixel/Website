@@ -34,3 +34,8 @@ Run `npm run build` after any change.
 - Have the Arabic, Malayalam and Hindi strings checked by native speakers.
 - Replace the review placeholder slots with a Google reviews embed, or remove them.
 - Optionally self-host the hero photo: put it in `src/assets/img/` and update `heroImage`.
+
+## Image credits
+
+Photos are from [Unsplash](https://unsplash.com) under the free Unsplash License and are hosted in `src/assets/img/`:
+`justice` (Lady Justice statue), `library` (law library), `columns` (courthouse columns).

@@ -7,6 +7,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // Refined palette (Dec 2026 redesign)
+        'ink': '#0E0F12',
+        'ink-2': '#15171C',
+        'ink-3': '#1D2027',
+        'ivory': '#F8F5EF',
+        'ivory-2': '#F0EBE1',
+        'stone': '#DCD3C3',
+        'gold-ink': '#8A6A1F',
+        'muted': '#5A564E',
+        'mist': '#B8B2A6',
         'gold': '#D4AF37',
         'gold-bright': '#E8C966',
         'gold-soft': '#262010',
@@ -102,12 +112,14 @@ module.exports = {
         'page-margin': '24px',
       },
       fontFamily: {
-        'display': ['"Cormorant"', '"Noto Sans Arabic"', '"Noto Sans Malayalam"', '"Noto Sans Devanagari"', 'serif'],
-        'headline': ['"Cormorant"', '"Noto Sans Arabic"', '"Noto Sans Malayalam"', '"Noto Sans Devanagari"', 'serif'],
-        'title': ['"PT Sans"', '"Noto Sans Arabic"', '"Noto Sans Malayalam"', '"Noto Sans Devanagari"', 'sans-serif'],
-        'body': ['"PT Sans"', '"Noto Sans Arabic"', '"Noto Sans Malayalam"', '"Noto Sans Devanagari"', 'sans-serif'],
-        'label': ['"PT Sans"', '"Noto Sans Arabic"', '"Noto Sans Malayalam"', '"Noto Sans Devanagari"', 'sans-serif'],
-        'mono': ['"Spline Sans Mono"', 'monospace'],
+        'display': ['"Cormorant Garamond"', '"Noto Sans Arabic"', '"Noto Sans Malayalam"', '"Noto Sans Devanagari"', 'serif'],
+        'headline': ['"Cormorant Garamond"', '"Noto Sans Arabic"', '"Noto Sans Malayalam"', '"Noto Sans Devanagari"', 'serif'],
+        'title': ['Inter', '"Noto Sans Arabic"', '"Noto Sans Malayalam"', '"Noto Sans Devanagari"', 'sans-serif'],
+        'body': ['Inter', '"Noto Sans Arabic"', '"Noto Sans Malayalam"', '"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['Inter', '"Noto Sans Arabic"', '"Noto Sans Malayalam"', '"Noto Sans Devanagari"', 'sans-serif'],
+        'mono': ['Inter', 'sans-serif'],
+        'sans': ['Inter', '"Noto Sans Arabic"', '"Noto Sans Malayalam"', '"Noto Sans Devanagari"', 'sans-serif'],
+        'serif': ['"Cormorant Garamond"', '"Noto Sans Arabic"', '"Noto Sans Malayalam"', '"Noto Sans Devanagari"', 'serif'],
       },
       fontSize: {
         'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
